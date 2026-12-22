@@ -14,3 +14,15 @@ vendor
 
 .DS_Store
 Thumbs.db
+
+# Not needed inside the image
+tests
+load
+docs
+coverage
+phpunit.xml
+.phpunit.cache
+composer.json
+composer.lock
+azure-pipelines.yml
+ci

@@ -20,6 +20,7 @@ Thumbs.db
 vendor/
 node_modules/
 
-# PHPUnit generated files
+# PHPUnit cache and coverage reports
+.phpunit.cache/
+coverage/
 .phpunit.result.cache
-/build/

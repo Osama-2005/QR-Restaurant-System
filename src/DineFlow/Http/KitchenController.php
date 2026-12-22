@@ -17,6 +17,6 @@ final class KitchenController
     {
         $orders = $this->service->getActiveOrders();
 
-        require dirname(__DIR__, 2) . '/views/kitchen/index.php';
+        require dirname(__DIR__, 3) . '/views/kitchen/index.php';
     }
 }

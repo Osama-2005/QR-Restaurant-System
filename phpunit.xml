@@ -1,26 +1,24 @@
-<phpunit bootstrap="vendor/autoload.php" colors="true">
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PHPUnit settings: unit tests are in tests/ (including tests/Unit). Coverage is measured for
+     src/services, Ubay's src/DineFlow (controllers excluded) and the helpers. -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true">
     <testsuites>
-        <testsuite name="DineFlow">
+        <testsuite name="Unit">
             <directory>tests</directory>
         </testsuite>
     </testsuites>
-
     <source>
         <include>
-            <directory>src</directory>
+            <directory>src/services</directory>
+            <directory>src/DineFlow</directory>
+            <file>includes/functions.php</file>
         </include>
         <exclude>
-            <directory>src/Http</directory>
+            <directory>src/DineFlow/Http</directory>
         </exclude>
     </source>
-
-    <coverage>
-        <report>
-            <clover outputFile="build/coverage/clover.xml"/>
-        </report>
-    </coverage>
-
-    <logging>
-        <junit outputFile="build/logs/junit.xml"/>
-    </logging>
 </phpunit>

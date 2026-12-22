@@ -32,6 +32,6 @@ final class BillSplitController
         $items = $bill->getItems();
         $totalCents = $bill->getTotalCents();
 
-        require dirname(__DIR__, 2) . '/views/billing/split.php';
+        require dirname(__DIR__, 3) . '/views/billing/split.php';
     }
 }

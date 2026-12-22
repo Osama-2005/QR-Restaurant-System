@@ -15,6 +15,6 @@ final class SalesReportController
         $service = new SalesReportService($repository);
         $report = $service->generate();
 
-        require dirname(__DIR__, 2) . '/views/reports/sales.php';
+        require dirname(__DIR__, 3) . '/views/reports/sales.php';
     }
 }

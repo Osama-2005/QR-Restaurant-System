@@ -1,0 +1,140 @@
+/*
+ * kitchen.css - styles for the kitchen screen (US-03, Ubay).
+ * Every rule starts with "main.container" (the root of his page), so it cannot change the shared
+ * layout (navbar, footer, other pages). The global body/* rules were removed: the layout owns them.
+ */
+
+main.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+    color: #263238;
+}
+
+main.container .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+main.container .page-header h1 {
+    margin-bottom: 8px;
+}
+
+main.container .page-header p {
+    color: #667085;
+}
+
+main.container .order-count {
+    background: #e0eaff;
+    color: #244c9a;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+main.container .order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+main.container .order-card,
+main.container .empty-state {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+main.container .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+main.container .order-header h2 {
+    margin-top: 0;
+}
+
+main.container .status {
+    padding: 6px 11px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+main.container .status.pending {
+    background: #fff1d6;
+    color: #996000;
+}
+
+main.container .status.preparing {
+    background: #dceeff;
+    color: #17599b;
+}
+
+main.container .status.ready {
+    background: #dff5e3;
+    color: #1d6b34;
+}
+
+main.container .order-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #667085;
+    margin: 12px 0 0;
+}
+
+main.container .status-form {
+    margin-top: 16px;
+}
+
+main.container .status-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2454a6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main.container .status-button:hover {
+    background: #1b4189;
+}
+
+main.container .item-list {
+    list-style: none;
+    padding: 0;
+}
+
+main.container .item-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+main.container .order-footer {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+main.container .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+@media (max-width: 600px) {
+    main.container .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

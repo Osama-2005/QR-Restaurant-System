@@ -1,31 +1,50 @@
-# Stage 1: Build PHP environment
+
 FROM php:8.2-apache AS base
 
-# Install required system dependencies
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libzip-dev \
-    && docker-php-ext-install pdo_mysql mysqli \
+    unzip \
+    && docker-php-ext-install pdo_mysql mysqli zip \
+    && pecl install pcov \
+    && docker-php-ext-enable pcov \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Stage 2: Configure application
 FROM base AS production
 
-# Set Apache document root
-ENV APACHE_DOCUMENT_ROOT=/var/www/html
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
-# Copy Apache configuration
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' \
     /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!/var/www/html/public!g' \
     /etc/apache2/apache2.conf \
-    /etc/apache2/conf-available/*.conf
+    /etc/apache2/conf-available/*.conf \
+    && sed -ri 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf \
+    && sed -ri 's/<VirtualHost \*:80>/<VirtualHost *:8080>/' \
+    /etc/apache2/sites-available/*.conf \
+    && a2enmod rewrite \
+    && mkdir -p /var/run/apache2 /var/lock/apache2 \
+    && chown -R www-data:www-data \
+        /var/www/html \
+        /var/run/apache2 \
+        /var/lock/apache2 \
+        /var/log/apache2
 
-# Enable Apache rewrite module
-RUN a2enmod rewrite
-
-# Copy project files
 WORKDIR /var/www/html
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY composer.json composer.lock ./
+
+RUN composer install --no-interaction --prefer-dist --no-progress
+
 COPY . .
 
-EXPOSE 80
+RUN chown -R www-data:www-data /var/www/html
+
+USER www-data
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD php -r 'exit(@fsockopen("127.0.0.1", 8080) ? 0 : 1);'

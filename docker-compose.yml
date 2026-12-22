@@ -1,11 +1,12 @@
+
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: qr-restaurant-web
+    container_name: dineflow-web
     ports:
-      - "8080:80"
+      - "8081:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -20,7 +21,7 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: qr-restaurant-db
+    container_name: dineflow-db
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}

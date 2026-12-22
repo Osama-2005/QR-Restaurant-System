@@ -19,3 +19,7 @@ Thumbs.db
 # Dependencies
 vendor/
 node_modules/
+
+# PHPUnit generated files
+.phpunit.result.cache
+/build/

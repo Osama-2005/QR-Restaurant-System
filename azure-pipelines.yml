@@ -1,24 +1,113 @@
 
 trigger:
-  - main
+  branches:
+    include:
+      - main
 
 pr:
-  - main
+  branches:
+    include:
+      - main
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: ubuntu-latest
 
-steps:
-  - script: |
-      php --version
-      find . -name "*.php" -type f
-    displayName: 'Check PHP Environment and Files'
+stages:
 
-  - script: |
-      find . -name "*.php" -type f -print0 | xargs -0 -r -n1 php -l
-    displayName: 'Validate PHP Syntax'
+  - stage: Build
+    displayName: Build
+    jobs:
+      - job: BuildApplication
+        steps:
+          - script: |
+              docker run --rm \
+                -v "$(Build.SourcesDirectory):/app" \
+                -w /app \
+                php:8.2-cli \
+                sh -c "find config public src tests -name '*.php' -print0 | xargs -0 -r -n1 php -l"
+            displayName: Validate PHP Files
 
-  - script: |
-      docker --version
-      docker build -t qr-restaurant-system:ci -f Dockerfile .
-    displayName: 'Build Docker Image'
+          - script: |
+              docker build -t dineflow:$(Build.BuildId) .
+            displayName: Build Docker Image
+
+  - stage: Test
+    displayName: Test
+    dependsOn: Build
+    jobs:
+      - job: RunTests
+        steps:
+          - script: |
+              mkdir -p build/logs build/coverage
+
+              docker build -t dineflow-test:$(Build.BuildId) .
+
+              docker run --rm --user 0:0 \
+                -v "$(Build.SourcesDirectory)/build:/var/www/html/build" \
+                -w /var/www/html \
+                dineflow-test:$(Build.BuildId) \
+                ./vendor/bin/phpunit -c phpunit.xml --coverage-clover build/coverage/clover.xml
+
+              python3 scripts/check_coverage.py
+            displayName: Run PHPUnit and Coverage Quality Gate
+
+          - task: PublishTestResults@2
+            displayName: Publish PHPUnit Results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: build/logs/junit.xml
+              searchFolder: $(Build.SourcesDirectory)
+              failTaskOnFailedTests: true
+              testRunTitle: DineFlow PHPUnit Tests
+
+  - stage: Scan
+    displayName: Security Scan
+    dependsOn: Test
+    jobs:
+      - job: SecurityScan
+        steps:
+          - task: trivy@2
+            displayName: Scan Dependencies and Project Files
+            continueOnError: true
+            inputs:
+              version: latest
+              type: filesystem
+              target: .
+              scanners: vuln,misconfig,secret
+              reports: html,junit
+              publish: true
+
+          - script: |
+              docker build -t dineflow-scan:$(Build.BuildId) .
+            displayName: Build Image for Security Scan
+
+          - task: trivy@2
+            displayName: Scan Docker Image
+            continueOnError: true
+            inputs:
+              version: latest
+              type: image
+              target: dineflow-scan:$(Build.BuildId)
+              scanners: vuln
+              reports: html,junit
+              publish: true
+
+  - stage: Package
+    displayName: Package and Push Docker Image
+    dependsOn: Scan
+    condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: PackageImage
+        steps:
+          - task: Docker@2
+            displayName: Build and Push DineFlow Image
+            inputs:
+              command: buildAndPush
+              containerRegistry: DineFlowDockerHub
+              repository: ubaybarakatse/dineflow
+              Dockerfile: $(Build.SourcesDirectory)/Dockerfile
+              buildContext: $(Build.SourcesDirectory)
+              tags: |
+                $(Build.BuildId)
+                latest

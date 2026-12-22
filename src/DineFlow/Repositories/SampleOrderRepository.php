@@ -8,11 +8,17 @@ use DineFlow\Domain\Order;
 use DineFlow\Domain\OrderItem;
 use DineFlow\Domain\OrderStatus;
 
+/**
+ * Fixed demo orders kept in memory. Used by the unit tests (the kitchen page uses PdoOrderRepository).
+ */
 final class SampleOrderRepository implements OrderRepositoryInterface
 {
-    public function findAll(): array
+    /** @var Order[] */
+    private array $orders;
+
+    public function __construct()
     {
-        return [
+        $this->orders = [
             new Order(
                 101,
                 [
@@ -20,7 +26,9 @@ final class SampleOrderRepository implements OrderRepositoryInterface
                     new OrderItem('Fries', 1),
                     new OrderItem('Cola', 2)
                 ],
-                OrderStatus::NEW
+                OrderStatus::PENDING,
+                3,
+                '2026-01-01 12:00:00'
             ),
 
             new Order(
@@ -29,7 +37,9 @@ final class SampleOrderRepository implements OrderRepositoryInterface
                     new OrderItem('Margherita Pizza', 1),
                     new OrderItem('Garlic Bread', 2)
                 ],
-                OrderStatus::PREPARING
+                OrderStatus::PREPARING,
+                5,
+                '2026-01-01 12:05:00'
             ),
 
             new Order(
@@ -37,8 +47,35 @@ final class SampleOrderRepository implements OrderRepositoryInterface
                 [
                     new OrderItem('Beef Burger', 1)
                 ],
-                OrderStatus::COMPLETED
+                OrderStatus::SERVED,
+                1,
+                '2026-01-01 11:50:00'
             )
         ];
+    }
+
+    public function findAll(): array
+    {
+        return $this->orders;
+    }
+
+    public function updateStatus(int $orderId, OrderStatus $from, OrderStatus $to): bool
+    {
+        foreach ($this->orders as $index => $order) {
+            if ($order->getNumber() === $orderId && $order->getStatus() === $from) {
+                // Order is immutable, so the changed order replaces the old one
+                $this->orders[$index] = new Order(
+                    $order->getNumber(),
+                    $order->getItems(),
+                    $to,
+                    $order->getTableNumber(),
+                    $order->getCreatedAt()
+                );
+
+                return true;
+            }
+        }
+
+        return false;
     }
 }

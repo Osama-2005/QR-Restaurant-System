@@ -15,11 +15,23 @@ final class OrderTest extends TestCase
     public function testCreatesOrderWithItemsAndStatus(): void
     {
         $item = new OrderItem('Pizza', 2);
-        $order = new Order(101, [$item], OrderStatus::NEW);
+        $order = new Order(101, [$item], OrderStatus::PENDING);
 
         $this->assertSame(101, $order->getNumber());
         $this->assertCount(1, $order->getItems());
-        $this->assertSame(OrderStatus::NEW, $order->getStatus());
+        $this->assertSame(OrderStatus::PENDING, $order->getStatus());
+    }
+
+    public function testTableNumberAndCreatedTimeAreOptional(): void
+    {
+        $plain = new Order(101, [new OrderItem('Pizza', 1)]);
+        $full = new Order(102, [new OrderItem('Pizza', 1)], OrderStatus::READY, 4, '2026-01-01 12:30:00');
+
+        $this->assertSame(OrderStatus::PENDING, $plain->getStatus());
+        $this->assertNull($plain->getTableNumber());
+        $this->assertNull($plain->getCreatedAt());
+        $this->assertSame(4, $full->getTableNumber());
+        $this->assertSame('2026-01-01 12:30:00', $full->getCreatedAt());
     }
 
     public function testRejectsInvalidOrderNumber(): void

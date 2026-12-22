@@ -11,7 +11,10 @@ final class Order
     public function __construct(
         private readonly int $number,
         private readonly array $items,
-        private readonly OrderStatus $status = OrderStatus::NEW
+        private readonly OrderStatus $status = OrderStatus::PENDING,
+        // Optional extra data read from the database (null for orders built without it)
+        private readonly ?int $tableNumber = null,
+        private readonly ?string $createdAt = null
     ) {
         if ($this->number < 1) {
             throw new InvalidArgumentException('Order number must be positive.');
@@ -41,5 +44,16 @@ final class Order
     public function getStatus(): OrderStatus
     {
         return $this->status;
+    }
+
+    public function getTableNumber(): ?int
+    {
+        return $this->tableNumber;
+    }
+
+    /** Creation time as text "Y-m-d H:i:s" (Jordan time), or null. */
+    public function getCreatedAt(): ?string
+    {
+        return $this->createdAt;
     }
 }

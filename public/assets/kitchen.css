@@ -68,7 +68,7 @@ main.container .status {
     text-transform: capitalize;
 }
 
-main.container .status.new {
+main.container .status.pending {
     background: #fff1d6;
     color: #996000;
 }
@@ -76,6 +76,37 @@ main.container .status.new {
 main.container .status.preparing {
     background: #dceeff;
     color: #17599b;
+}
+
+main.container .status.ready {
+    background: #dff5e3;
+    color: #1d6b34;
+}
+
+main.container .order-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #667085;
+    margin: 12px 0 0;
+}
+
+main.container .status-form {
+    margin-top: 16px;
+}
+
+main.container .status-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2454a6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main.container .status-button:hover {
+    background: #1b4189;
 }
 
 main.container .item-list {

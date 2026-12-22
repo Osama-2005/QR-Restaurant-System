@@ -35,6 +35,18 @@
                             </span>
                         </header>
 
+                        <p class="order-meta">
+                            <?php if ($order->getTableNumber() !== null): ?>
+                                <strong>Table <?= htmlspecialchars((string) $order->getTableNumber(), ENT_QUOTES, 'UTF-8') ?></strong>
+                            <?php endif; ?>
+                            <?php if ($order->getCreatedAt() !== null): ?>
+                                <span>
+                                    Ordered at
+                                    <?= htmlspecialchars(date('H:i', strtotime($order->getCreatedAt())), ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            <?php endif; ?>
+                        </p>
+
                         <h3>Order Items</h3>
 
                         <ul class="item-list">
@@ -49,8 +61,26 @@
                         <footer class="order-footer">
                             <?= count($order->getItems()) ?> different items
                         </footer>
+
+                        <?php $nextStatus = $order->getStatus()->next(); ?>
+                        <?php if ($nextStatus !== null): ?>
+                            <!-- POST with a CSRF token; the current status lets the server refuse a stale screen -->
+                            <form method="post" action="kitchen.php" class="status-form">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                <input type="hidden" name="order_id" value="<?= $order->getNumber() ?>">
+                                <input type="hidden" name="current_status" value="<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>">
+                                <button type="submit" class="status-button">
+                                    <?= htmlspecialchars((string) $order->getStatus()->actionLabel(), ENT_QUOTES, 'UTF-8') ?>
+                                </button>
+                            </form>
+                        <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
             </section>
         <?php endif; ?>
     </main>
+
+    <script>
+        // Reload every 15 seconds so new orders appear without pressing F5
+        setTimeout(function () { window.location.reload(); }, 15000);
+    </script>

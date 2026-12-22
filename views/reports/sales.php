@@ -1,8 +1,8 @@
 <?php
 // Sales report fragment (US-07). It sits inside the shared layout (header.php / footer.php),
 // so it has no <html>, <head> or <body> of its own.
-$money = static fn(int|float $cents): string =>
-    number_format($cents / 100, 2);
+// Amounts are kept in cents; money() (includes/functions.php) shows them like "12.50 JOD"
+$money = static fn(int|float $cents): string => money($cents / 100);
 ?>
 <link rel="stylesheet" href="assets/sales-report.css">
 <main class="container">
@@ -89,7 +89,6 @@ $money = static fn(int|float $cents): string =>
     </section>
 
     <p class="note">
-        This report uses sample restaurant orders and generic currency units.
-        It is an academic demonstration, not a live financial report.
+        Only served orders are counted as sales.
     </p>
 </main>

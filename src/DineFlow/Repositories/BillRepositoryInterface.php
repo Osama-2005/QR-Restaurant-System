@@ -8,5 +8,6 @@ use DineFlow\Domain\Bill;
 
 interface BillRepositoryInterface
 {
-    public function getCurrentBill(): Bill;
+    /** The bill of one table for today, or null when there is nothing to pay. */
+    public function getCurrentBill(int $tableId): ?Bill;
 }

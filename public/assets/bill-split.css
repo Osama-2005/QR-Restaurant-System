@@ -1,90 +1,86 @@
-* {
-    box-sizing: border-box;
-}
+/*
+ * bill-split.css - styles for the split bill page (US-05, Ubay).
+ * Every rule starts with "main.container" (the root of his page), so it cannot change the shared
+ * layout (navbar, footer, other pages). The global body/* rules were removed: the layout owns them.
+ */
 
-body {
-    margin: 0;
-    background: #f1f3f6;
-    color: #263238;
-    font-family: Arial, sans-serif;
-}
-
-.container {
+main.container {
     max-width: 1050px;
-    margin: 40px auto;
-    padding: 0 20px;
+    margin: 0 auto;
+    padding: 0;
+    color: #263238;
 }
 
-.header {
+main.container .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
 }
 
-.header a {
+main.container .header a {
     color: #2454a6;
     text-decoration: none;
     font-weight: bold;
 }
 
-.bill-summary,
-.split-card {
+main.container .bill-summary,
+main.container .split-card {
     padding: 22px;
     background: white;
     border-radius: 9px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 }
 
-.bill-row,
-.total,
-.share {
+main.container .bill-row,
+main.container .total,
+main.container .share {
     display: flex;
     justify-content: space-between;
     padding: 12px 0;
     border-bottom: 1px solid #e6e8ec;
 }
 
-.total {
+main.container .total {
     margin-top: 8px;
     border-bottom: none;
     font-size: 19px;
 }
 
-.bill-summary small,
-.note {
+main.container .bill-summary small,
+main.container .note {
     color: #697586;
 }
 
-.split-grid {
+main.container .split-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 18px;
     margin-top: 22px;
 }
 
-.split-card h2 {
+main.container .split-card h2 {
     margin-top: 0;
     font-size: 19px;
 }
 
-.split-card p {
+main.container .split-card p {
     min-height: 40px;
     color: #697586;
     line-height: 1.5;
 }
 
-.share strong {
+main.container .share strong {
     color: #2454a6;
 }
 
-.note {
+main.container .note {
     margin-top: 25px;
     line-height: 1.5;
 }
 
 @media (max-width: 600px) {
-    .header {
+    main.container .header {
         align-items: flex-start;
         flex-direction: column;
     }

@@ -1,21 +1,17 @@
-* {
-    box-sizing: border-box;
-}
+/*
+ * sales-report.css - styles for the sales reports page (US-07, Ubay).
+ * Every rule starts with "main.container" (the root of his page), so it cannot change the shared
+ * layout (navbar, footer, other pages). The global body, nav, table, th and td rules are scoped now.
+ */
 
-body {
-    margin: 0;
-    background: #f1f3f6;
-    color: #263238;
-    font-family: Arial, sans-serif;
-}
-
-.container {
+main.container {
     max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
+    margin: 0 auto;
+    padding: 0;
+    color: #263238;
 }
 
-.header {
+main.container .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -23,89 +19,89 @@ body {
     margin-bottom: 28px;
 }
 
-.header p,
-.note {
+main.container .header p,
+main.container .note {
     color: #697586;
 }
 
-nav {
+main.container nav {
     display: flex;
     gap: 18px;
 }
 
-nav a {
+main.container nav a {
     color: #2454a6;
     text-decoration: none;
     font-weight: bold;
 }
 
-.summary-grid {
+main.container .summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 18px;
     margin-bottom: 22px;
 }
 
-.summary-card,
-.report-card {
+main.container .summary-card,
+main.container .report-card {
     padding: 24px;
     background: white;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.summary-card span {
+main.container .summary-card span {
     display: block;
     color: #697586;
     margin-bottom: 12px;
 }
 
-.summary-card strong {
+main.container .summary-card strong {
     display: block;
     font-size: 27px;
     color: #2454a6;
 }
 
-.report-card {
+main.container .report-card {
     margin-bottom: 22px;
 }
 
-.report-card h2 {
+main.container .report-card h2 {
     margin-top: 0;
 }
 
-.table-wrapper {
+main.container .table-wrapper {
     overflow-x: auto;
 }
 
-table {
+main.container table {
     width: 100%;
     border-collapse: collapse;
 }
 
-th,
-td {
+main.container th,
+main.container td {
     padding: 14px 12px;
     text-align: left;
     border-bottom: 1px solid #e6e8ec;
 }
 
-th {
+main.container th {
     background: #f7f8fa;
     color: #475467;
 }
 
-.note {
+main.container .note {
     line-height: 1.5;
 }
 
 @media (max-width: 600px) {
-    .header {
+    main.container .header {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    nav {
+    main.container nav {
         flex-wrap: wrap;
     }
 }

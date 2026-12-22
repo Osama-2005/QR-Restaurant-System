@@ -1,28 +1,16 @@
 <?php
+// Sales report fragment (US-07). It sits inside the shared layout (header.php / footer.php),
+// so it has no <html>, <head> or <body> of its own.
 $money = static fn(int|float $cents): string =>
     number_format($cents / 100, 2);
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DineFlow - Sales Reports</title>
-    <link rel="stylesheet" href="/assets/sales-report.css">
-</head>
-<body>
+<link rel="stylesheet" href="assets/sales-report.css">
 <main class="container">
     <header class="header">
         <div>
             <h1>Sales Reports</h1>
             <p>DineFlow restaurant sales overview</p>
         </div>
-
-        <nav>
-            <a href="/?page=kitchen">Kitchen</a>
-            <a href="/?page=split-bill">Split Bill</a>
-        </nav>
     </header>
 
     <section class="summary-grid">
@@ -105,5 +93,3 @@ $money = static fn(int|float $cents): string =>
         It is an academic demonstration, not a live financial report.
     </p>
 </main>
-</body>
-</html>

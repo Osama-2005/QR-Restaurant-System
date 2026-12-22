@@ -1,15 +1,18 @@
 <?php
 /*
- * INTEGRATION PLACEHOLDER - US-05 Split Bill (owner: Ubay Barakat)
- * This page will be replaced by the split bill page in Phase 3.
+ * bill.php
+ * US-05 Split Bill (owner: Ubay Barakat).
+ * The controller calculates the three ways to split the bill and prints views/billing/split.php
+ * inside the shared layout (header and footer).
  */
 require_once __DIR__ . '/../includes/bootstrap.php';
+
+use DineFlow\Http\BillSplitController;
+
 $pageTitle = 'Split Bill';
 require_once __DIR__ . '/../includes/header.php';
-?>
 
-<div class="alert alert-info">
-    The split bill page (US-05) will be added here by Ubay Barakat.
-</div>
+// INTEGRATION: the controller still uses a sample bill; it will read the real order later
+(new BillSplitController())->index();
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+require_once __DIR__ . '/../includes/footer.php'; ?>

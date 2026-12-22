@@ -14,8 +14,21 @@ session_start();
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/functions.php';
 
-// Load a class automatically: class X is in src/models/X.php or src/services/X.php
+// Load a class automatically: class X is in src/models/X.php or src/services/X.php.
+// Ubay's classes start with "DineFlow\" and live in src/DineFlow/, one folder per namespace part
+// (DineFlow\Services\KitchenOrderService -> src/DineFlow/Services/KitchenOrderService.php).
+// Production has no vendor/ folder, so Composer's autoloader is not available there.
 spl_autoload_register(function ($class) {
+    if (str_starts_with($class, 'DineFlow\\')) {
+        $rest = substr($class, strlen('DineFlow\\'));
+        $file = __DIR__ . '/../src/DineFlow/' . str_replace('\\', '/', $rest) . '.php';
+
+        if (file_exists($file)) {
+            require_once $file;
+        }
+        return;
+    }
+
     foreach (['models', 'services'] as $folder) {
         $file = __DIR__ . '/../src/' . $folder . '/' . $class . '.php';
 

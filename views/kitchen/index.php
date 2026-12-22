@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DineFlow - Kitchen Screen</title>
-    <link rel="stylesheet" href="/assets/kitchen.css">
-</head>
-<body>
+<?php
+/*
+ * Kitchen screen fragment (US-03). It sits inside the shared layout (header.php / footer.php),
+ * so it has no <html>, <head> or <body> of its own.
+ */
+?>
+<link rel="stylesheet" href="assets/kitchen.css">
     <main class="container">
         <header class="page-header">
             <div>
@@ -56,5 +54,3 @@
             </section>
         <?php endif; ?>
     </main>
-</body>
-</html>

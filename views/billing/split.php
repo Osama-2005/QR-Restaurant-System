@@ -1,23 +1,15 @@
 <?php
+// Split bill fragment (US-05). It sits inside the shared layout (header.php / footer.php),
+// so it has no <html>, <head> or <body> of its own.
 $formatMoney = static fn(int $cents): string => number_format($cents / 100, 2);
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DineFlow - Split Bill</title>
-    <link rel="stylesheet" href="/assets/bill-split.css">
-</head>
-<body>
+<link rel="stylesheet" href="assets/bill-split.css">
 <main class="container">
     <header class="header">
         <div>
             <h1>Split Table Bill</h1>
             <p>Bill <?= htmlspecialchars($bill->getId(), ENT_QUOTES, 'UTF-8') ?></p>
         </div>
-        <a href="/?page=kitchen">Kitchen Screen</a>
     </header>
 
     <section class="bill-summary">
@@ -78,5 +70,3 @@ $formatMoney = static fn(int $cents): string => number_format($cents / 100, 2);
         Allocated shares must always equal the original bill total.
     </p>
 </main>
-</body>
-</html>

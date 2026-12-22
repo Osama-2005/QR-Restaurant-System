@@ -19,3 +19,8 @@ Thumbs.db
 # Dependencies
 vendor/
 node_modules/
+
+# PHPUnit cache and coverage reports
+.phpunit.cache/
+coverage/
+.phpunit.result.cache

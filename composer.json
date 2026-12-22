@@ -1,0 +1,16 @@
+{
+    "name": "group2/qr-restaurant-system",
+    "description": "QR-based restaurant ordering system (university project)",
+    "type": "project",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "classmap": [
+            "src/"
+        ]
+    }
+}

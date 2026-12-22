@@ -1,0 +1,57 @@
+/*
+ * style.css
+ * A few extra rules on top of Bootstrap (all user stories).
+ */
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Price inside a menu card */
+.price {
+    color: #198754;
+    font-weight: bold;
+}
+
+/* Line under each category name on the menu */
+.category-title {
+    border-bottom: 3px solid #ffc107;
+    padding-bottom: 6px;
+}
+
+/* Small number box in the cart table (US-02) */
+.quantity-input {
+    width: 80px;
+}
+
+/* Order progress: Received -> Preparing -> Ready -> Served (US-04) */
+.progress-steps {
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* A step that is not reached yet is grey */
+.progress-step {
+    flex: 1;
+    border-top: 6px solid #dee2e6;
+    padding-top: 6px;
+    color: #6c757d;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.progress-step.done {
+    border-top-color: #198754;
+    color: #198754;
+    font-weight: bold;
+}
+
+/* Estimated waiting time on the order page (US-06) */
+.wait-time {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}

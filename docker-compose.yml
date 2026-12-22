@@ -1,3 +1,4 @@
+# Local environment: PHP web server, MySQL database and phpMyAdmin.
 services:
   web:
     build:
@@ -5,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: qr-restaurant-web
     ports:
-      - "8080:80"
+      - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -31,11 +32,24 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      # Creates the tables and demo data on the first start.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: qr-restaurant-phpmyadmin
+    ports:
+      - "8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
 
 volumes:
   mysql_data:
